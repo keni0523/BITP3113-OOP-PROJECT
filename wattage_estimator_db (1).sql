@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 10, 2026 at 12:27 PM
+-- Generation Time: Dec 24, 2026 at 06:53 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -71,6 +71,7 @@ CREATE TABLE `monthly_readings` (
 
 CREATE TABLE `rooms` (
   `room_id` varchar(10) NOT NULL,
+  `user_id` varchar(10) DEFAULT NULL,
   `room_name` varchar(50) NOT NULL,
   `description` varchar(150) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -79,10 +80,10 @@ CREATE TABLE `rooms` (
 -- Dumping data for table `rooms`
 --
 
-INSERT INTO `rooms` (`room_id`, `room_name`, `description`) VALUES
-('R001', 'Bedroom', 'Air conditioner, study lamp, laptop charger'),
-('R002', 'Kitchen', 'Refrigerator, rice cooker, electric kettle'),
-('R003', 'Living Area', 'Standing fan, Wi-Fi router, TV');
+INSERT INTO `rooms` (`room_id`, `user_id`, `room_name`, `description`) VALUES
+('R001', 'C001', 'Bedroom', 'Air conditioner, study lamp, laptop charger'),
+('R002', 'C001', 'Kitchen', 'Refrigerator, rice cooker, electric kettle'),
+('R003', 'C001', 'Living Area', 'Standing fan, Wi-Fi router, TV');
 
 -- --------------------------------------------------------
 
@@ -131,7 +132,8 @@ ALTER TABLE `monthly_readings`
 -- Indexes for table `rooms`
 --
 ALTER TABLE `rooms`
-  ADD PRIMARY KEY (`room_id`);
+  ADD PRIMARY KEY (`room_id`),
+  ADD KEY `fk_rooms_user` (`user_id`);
 
 --
 -- Indexes for table `users`
@@ -156,6 +158,12 @@ ALTER TABLE `appliances`
 --
 ALTER TABLE `monthly_readings`
   ADD CONSTRAINT `monthly_readings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
+
+--
+-- Constraints for table `rooms`
+--
+ALTER TABLE `rooms`
+  ADD CONSTRAINT `fk_rooms_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
