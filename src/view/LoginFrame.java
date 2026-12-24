@@ -245,8 +245,7 @@ public class LoginFrame extends JFrame {
         User user = userController.login(username, password);
         if (user != null) {
             JOptionPane.showMessageDialog(this, "Welcome, " + user.getUsername() + "!");
-            // Uncomment once Member 2 finishes ApplianceManagerFrame:
-            // new ApplianceManagerFrame(user.getUserId()).setVisible(true);
+            new ApplianceManagerFrame(user.getUserId()).setVisible(true);
             dispose();
         } else {
             JOptionPane.showMessageDialog(this, "Invalid username or password.", "Login Failed", JOptionPane.ERROR_MESSAGE);

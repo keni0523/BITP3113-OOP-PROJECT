@@ -10,19 +10,19 @@ import model.Room;
 
 public class RoomController {
 
-    public List<Room> getRoomsByUser(String userId) {
+	public List<Room> getRoomsByUser(String userId) {
         List<Room> list = new ArrayList<>();
-        String sql = "SELECT room_id, user_id, room_name FROM rooms WHERE user_id = ? ORDER BY room_id";
+        String sql = "SELECT room_id, room_name FROM rooms WHERE user_id = ? ORDER BY room_id";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, userId);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    list.add(new Room(
-                        rs.getString("room_id"),
-                        rs.getString("user_id"),
-                        rs.getString("room_name")
-                    ));
+                	list.add(new Room(
+                		    rs.getString("room_id"),
+                		    rs.getString("room_name"),
+                		    userId
+                		));
                 }
             }
         } catch (SQLException e) {
